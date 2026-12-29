@@ -1,0 +1,3 @@
+# Plain-text private posts. This repository is public: never commit them.
+/private/
+__pycache__/
