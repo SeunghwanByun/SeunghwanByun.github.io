@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; form-action 'none'; base-uri 'none'"
+    >
+    <title>Admin | Seunghwan Byun</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="admin.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-title" href="../index.html">Seunghwan Byun</a>
+      <nav class="site-nav" id="tabs" aria-label="Admin navigation" hidden>
+        <button type="button" data-tab="stats">방문자 통계</button>
+        <button type="button" data-tab="posts">비공개 글</button>
+        <button type="button" id="lock">잠그기</button>
+      </nav>
+    </header>
+
+    <main class="admin">
+      <form id="login">
+        <h1>관리 페이지</h1>
+        <label for="password">비밀번호</label>
+        <input type="text" name="username" value="blog-admin" autocomplete="username" hidden>
+        <input id="password" type="password" autocomplete="current-password" required autofocus>
+        <button type="submit">열기</button>
+        <p id="message" role="status"></p>
+      </form>
+
+      <section id="stats" hidden>
+        <div class="admin-head">
+          <h1>방문자 통계</h1>
+          <div id="periods" role="group" aria-label="기간">
+            <button type="button" data-days="7">7일</button>
+            <button type="button" data-days="28">28일</button>
+            <button type="button" data-days="90">90일</button>
+          </div>
+        </div>
+        <p id="stats-note" class="post-meta"></p>
+        <div id="stats-body">
+          <dl id="totals"></dl>
+          <h2>일별 추이</h2>
+          <p class="legend"><span class="key users"></span>방문자 <span class="key views"></span>조회수</p>
+          <div id="chart"></div>
+          <p id="readout" aria-live="polite"></p>
+          <details><summary>일별 숫자 보기</summary><div id="daily"></div></details>
+          <div class="grid" id="tables"></div>
+        </div>
+      </section>
+
+      <section id="posts" hidden>
+        <h1>비공개 글</h1>
+        <div id="post-list"></div>
+      </section>
+
+      <section id="reader" hidden>
+        <button type="button" id="back">목록으로</button>
+        <iframe id="frame" title="비공개 글" sandbox="allow-popups"></iframe>
+      </section>
+    </main>
+    <script src="admin.js"></script>
+  </body>
+</html>
